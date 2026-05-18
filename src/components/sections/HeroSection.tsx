@@ -41,6 +41,8 @@ export default function HeroSection() {
           src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&q=85"
           alt="Infrastructure engineering"
           className="w-full h-full object-cover opacity-20"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-darkest/60 via-darkest/40 to-darkest/80" />
       </motion.div>

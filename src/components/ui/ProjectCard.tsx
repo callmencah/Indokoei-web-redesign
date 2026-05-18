@@ -250,6 +250,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             alt={project.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
             loading="lazy"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/80 via-dark-bg/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
 
@@ -330,6 +331,8 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-darkest/80 via-darkest/30 to-transparent" />
 
