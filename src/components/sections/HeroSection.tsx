@@ -39,6 +39,12 @@ export default function HeroSection() {
       <motion.div style={{ y }} className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&q=85"
+          srcSet="
+            https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=640&q=80 640w,
+            https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1024&q=80 1024w,
+            https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&q=85 1920w
+          "
+          sizes="100vw"
           alt="Infrastructure engineering"
           className="w-full h-full object-cover opacity-20"
           fetchPriority="high"
