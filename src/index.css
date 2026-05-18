@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-off-white text-darkest font-body;
+  overflow-x: hidden;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #EAF0EB; }
+::-webkit-scrollbar-thumb {
+  background: #568462;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: #2C653B; }
+
+/* ─── Selection ─────────────────────────────────────────── */
+::selection {
+  background: #2C653B;
+  color: #EAF0EB;
+}
+
+/* ─── Utility Classes ────────────────────────────────────── */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #2C653B 0%, #80A389 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-light {
+    background: linear-gradient(135deg, #EAF0EB 0%, #C0D1C4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: rgba(234, 240, 235, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(234, 240, 235, 0.15);
+  }
+
+  .glass-dark {
+    background: rgba(15, 35, 24, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(44, 101, 59, 0.3);
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 xl:px-32;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    @apply shadow-card-hover;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-dark-green text-off-white font-accent font-semibold px-7 py-3.5 rounded-full
+           transition-all duration-300 hover:bg-medium-green hover:shadow-glow hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-off-white text-off-white font-accent font-semibold px-7 py-3.5 rounded-full
+           transition-all duration-300 hover:bg-off-white hover:text-dark-green hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center gap-2 border-2 border-dark-green text-dark-green font-accent font-semibold px-7 py-3.5 rounded-full
+           transition-all duration-300 hover:bg-dark-green hover:text-off-white hover:scale-105 active:scale-95;
+  }
+
+  .section-tag {
+    @apply inline-flex items-center gap-2 text-medium-green font-accent font-semibold text-sm uppercase tracking-widest;
+  }
+}
+
+/* ─── Marquee ────────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── Noise texture overlay ──────────────────────────────── */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 0;
+}
+
+/* ─── Grid dots pattern ──────────────────────────────────── */
+.dot-pattern {
+  background-image: radial-gradient(circle, #568462 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.15;
+}
