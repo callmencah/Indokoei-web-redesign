@@ -1,8 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useLanguage } from "../../context/LanguageContext";
-import { t } from "../../i18n/translations";
-
 export type PolicyType = "privacy" | "cookie" | "terms" | null;
 
 interface PolicyModalProps {
